@@ -1,22 +1,24 @@
-# Bot de Notícias Automatizado (n8n + IA + Telegram)
+# Resumo Semanal de Notícias e Projetos de IA (n8n + IA + Telegram)
 
 ## Descrição do Projeto
 
-Este projeto consiste em uma automação desenvolvida com n8n que coleta, analisa e envia notícias automaticamente para o Telegram.
+Este projeto consiste em um sistema automatizado de curadoria de notícias e projetos de Inteligência Artificial utilizando n8n.
 
-A solução integra fontes de notícias via RSS com modelos de Inteligência Artificial (Google Gemini), responsáveis por avaliar a relevância das notícias e gerar resumos objetivos. O sistema seleciona apenas as informações mais importantes e as entrega de forma estruturada ao usuário.
+A solução integra múltiplas fontes de dados, aplica modelos de IA para avaliação de relevância e geração de resumos, e entrega um relatório semanal estruturado via Telegram, incluindo análise de tendências.
 
 ---
 
 ## Objetivo
 
-O objetivo do projeto é desenvolver um sistema automatizado capaz de:
+Desenvolver um sistema capaz de:
 
-- Coletar notícias atualizadas de fontes confiáveis  
-- Avaliar a relevância utilizando Inteligência Artificial  
-- Gerar resumos claros e concisos  
-- Enviar automaticamente as informações para o Telegram  
-- Operar em horários programados sem intervenção manual  
+- Coletar notícias e projetos recentes sobre Inteligência Artificial  
+- Avaliar automaticamente a relevância das informações  
+- Classificar conteúdos por categoria  
+- Gerar resumos curtos e objetivos  
+- Produzir uma análise semanal de tendências  
+- Enviar tudo automaticamente para o Telegram  
+- Operar sem intervenção manual  
 
 ---
 
@@ -25,8 +27,22 @@ O objetivo do projeto é desenvolver um sistema automatizado capaz de:
 - n8n (self-hosted) — automação de workflows  
 - Google Gemini API — análise e geração de texto  
 - Telegram Bot API — envio de mensagens  
-- RSS Feed (Google News) — fonte de dados  
+- RSS Feeds — coleta de dados  
 - JavaScript — tratamento e manipulação de dados  
+
+---
+
+## Fontes de Dados
+
+O sistema utiliza múltiplas fontes confiáveis de tecnologia e IA:
+
+- https://www.artificialintelligence-news.com/feed/  
+- https://techcrunch.com/feed/  
+- https://venturebeat.com/feed/  
+- https://www.thenextweb.com/feed/  
+- https://huggingface.co/blog/feed.xml  
+- https://openai.com/blog/rss.xml  
+- https://deepmind.google/blog/rss.xml  
 
 ---
 
@@ -34,41 +50,33 @@ O objetivo do projeto é desenvolver um sistema automatizado capaz de:
 
 ### 1. Disparo automático
 
-O workflow é executado automaticamente em dois horários:
+O workflow é executado automaticamente:
 
-- 06:00 — notícias sobre São Paulo  
-- 20:00 — notícias sobre Inteligência Artificial  
+- Segunda-feira às 07:00 (execução semanal)
 
 ---
 
 ### 2. Coleta de notícias
 
-As notícias são obtidas a partir de feeds RSS do Google News:
-
-- São Paulo:  
-  https://news.google.com/rss/search?q=sao+paulo+noticias  
-
-- Inteligência Artificial:  
-  https://news.google.com/rss/search?q=inteligencia+artificial  
+As notícias são obtidas via RSS de múltiplas fontes especializadas em IA e tecnologia.
 
 ---
 
 ### 3. Limitação de dados
 
-Para otimizar o processamento, são selecionadas até 15 notícias por execução.
+O sistema aplica limites por fonte para controlar o volume de dados e otimizar o processamento, garantindo desempenho e qualidade na curadoria.
 
 ---
 
 ### 4. Análise com Inteligência Artificial
 
-Cada notícia é enviada para um modelo de IA que retorna uma estrutura em JSON contendo:
+Cada notícia é enviada para um modelo de IA que retorna:
 
+- tipo (notícia ou projeto)
 - relevância (0 a 10)  
 - categoria  
 - justificativa  
 - título reescrito  
-
-A avaliação considera o impacto prático da notícia no contexto definido (cidade ou tecnologia).
 
 ---
 
@@ -76,21 +84,21 @@ A avaliação considera o impacto prático da notícia no contexto definido (cid
 
 Um node de código realiza:
 
-- Conversão da resposta da IA (string para JSON)  
-- Tratamento de possíveis erros  
-- Criação do campo numérico de relevância  
+- Conversão da resposta da IA (string → JSON)  
+- Tratamento de erros  
+- Padronização dos campos  
 
 ---
 
 ### 6. Filtro de relevância
 
-São mantidas apenas notícias com relevância maior ou igual a 8.
+Apenas notícias com relevância maior ou igual a 8 são mantidas.
 
 ---
 
-### 7. Redução final
+### 7. Seleção final
 
-Após o filtro, apenas 3 notícias são selecionadas para envio.
+O sistema seleciona as 3 notícias mais relevantes para envio.
 
 ---
 
@@ -100,62 +108,52 @@ A IA gera um resumo com as seguintes regras:
 
 - Texto em português  
 - Máximo de 3 linhas  
-- Conteúdo objetivo e direto  
+- Objetivo e direto  
 - Sem inclusão de links  
 
 ---
 
 ### 9. Montagem da mensagem
 
-Um node JavaScript combina:
+Um node JavaScript adiciona:
 
-- O resumo gerado  
-- O link original da notícia  
+- Link da notícia  
+- Fonte identificada automaticamente  
 
 ---
 
 ### 10. Envio para Telegram
 
-As mensagens são enviadas via Telegram Bot API, utilizando formatação HTML para permitir links clicáveis.
+As notícias são enviadas via Telegram com formatação HTML, permitindo links clicáveis.
 
 ---
 
-## Problemas Encontrados e Soluções
+### 11. Análise semanal de tendências
 
-### Erro de expressão inválida
+O sistema também gera automaticamente uma análise com base nas notícias coletadas.
 
-Problema:  
-Erro causado por referência incorreta entre nodes no workflow.
+Essa análise inclui:
 
-Causa:  
-Uso de um nome de node inexistente no contexto da execução.
-
-Solução:  
-Correção do nome do node referenciado no código JavaScript para garantir consistência no fluxo.
-
----
-
-### Perda de link após processamento
-
-Problema:  
-O link original da notícia não era mantido após passar pelos nodes de IA.
-
-Solução:  
-Recuperação do link a partir do node anterior no fluxo utilizando referência direta.
+- Principal tendência observada  
+- Explicação objetiva do cenário  
+- Insight ou oportunidade para estudantes e profissionais  
 
 ---
 
 ## Estrutura do Workflow
 
-O fluxo geral do sistema segue a seguinte lógica:
+![alt text](./assets/image.png)
+---
 
-Trigger → RSS → Limit → IA (análise de relevância)  
-→ Code (tratamento JSON)  
-→ IF (filtro de relevância)  
-→ Limit (redução para 3 notícias)  
-→ IA (geração de resumo)  
-→ Code (montagem da mensagem)  
-→ Telegram  
+## Diferenciais do Projeto
+
+- Curadoria automatizada com IA  
+- Classificação por relevância e categoria  
+- Integração com múltiplas fontes globais  
+- Resumo otimizado para Telegram  
+- Geração automática de análise de tendências  
+- Execução totalmente automatizada  
+- Arquitetura escalável  
 
 ---
 
@@ -163,7 +161,7 @@ Trigger → RSS → Limit → IA (análise de relevância)
 
 ### Pré-requisitos
 
-- Instalação do n8n (self-hosted)  
+- n8n instalado (self-hosted)  
 - Chave de API do Google Gemini  
 - Bot do Telegram configurado  
 
@@ -172,22 +170,56 @@ Trigger → RSS → Limit → IA (análise de relevância)
 ### Passos
 
 1. Importar o workflow no n8n  
-2. Configurar as credenciais necessárias  
+2. Configurar as credenciais (Gemini + Telegram)  
 3. Ativar o workflow  
-4. Aguardar a execução automática nos horários definidos  
+4. Aguardar a execução automática semanal  
+
+---
+
+## Problemas Encontrados e Soluções
+
+### Perda de link após IA
+
+Problema:  
+O link original da notícia não era mantido após o processamento.
+
+Solução:  
+Recuperação do link diretamente do node anterior ao processamento.
+
+---
+
+### Erro de parsing JSON
+
+Problema:  
+A IA retornava texto com formatação inválida.
+
+Solução:  
+Limpeza da string e uso de try/catch para evitar falhas.
+
+---
+
+### Conexão incorreta no fluxo
+
+Problema:  
+A análise estava recebendo dados do Telegram em vez das notícias.
+
+Solução:  
+Correção da origem dos dados para o node correto.
 
 ---
 
 ## Possíveis Melhorias
 
-- Inclusão de mais categorias de notícias  
-- Implementação de personalização por usuário  
-- Criação de um painel de monitoramento  
-- Envio em tempo real baseado em eventos  
-- Aprimoramento da análise de relevância  
+- Dashboard visual com métricas e categorias  
+- Envio por e-mail ou Slack  
+- Personalização por usuário  
+- Análise de tendências mais avançada  
+- Geração de gráficos automáticos  
 
 ---
 
 ## Conclusão
 
-O projeto demonstra a aplicação prática da integração entre automação, APIs e Inteligência Artificial para criação de um sistema funcional de curadoria de informações. A solução é escalável e pode ser adaptada para diferentes contextos e necessidades.
+O projeto demonstra a aplicação prática de automação com n8n integrada a Inteligência Artificial, criando um sistema eficiente de curadoria de conteúdo.
+
+A solução resolve o problema da sobrecarga informacional ao transformar diversas fontes dispersas em um resumo semanal estruturado, enriquecido com análise estratégica e insights relevantes.

@@ -1,134 +1,32 @@
 {
-  "name": "My workflow",
+  "name": "Resumo semanal de notícias e projetos de IA",
   "nodes": [
     {
       "parameters": {
-        "chatId": "1476658940",
-        "text": "={{ $json.texto_final + \"\\n\\n🔗 <a href=\\\"\" + $json.link + \"\\\">Ler notícia</a>\" }}",
-        "additionalFields": {
-          "parse_mode": "HTML"
-        }
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        1952,
-        128
-      ],
-      "id": "95414f0a-2d09-47df-94b5-44285921f027",
-      "name": "Send a text message1",
-      "webhookId": "9768b80d-b338-4540-886a-93f5105053dc",
-      "credentials": {
-        "telegramApi": {
-          "id": "XkpwS4WbwQQveVFw",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "triggerAtHour": 20
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        -272,
-        -400
-      ],
-      "id": "f69faac1-0677-4c8a-ba52-9281921fe81e",
-      "name": "Ativação 20hrs - todos os dias"
-    },
-    {
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "triggerAtHour": 6
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        -240,
-        96
-      ],
-      "id": "5133d737-48a0-41b7-9c21-71aa1626dc3a",
-      "name": "Ativação 6hrs - todos os dias"
-    },
-    {
-      "parameters": {
-        "url": "https://news.google.com/rss/search?q=sao+paulo+noticias&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+        "url": "https://www.artificialintelligence-news.com/feed/",
         "options": {}
       },
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -16,
-        96
+        176,
+        -256
       ],
-      "id": "1f6cb28a-bd54-4e3a-bd6e-db41ebd0973b",
-      "name": "Noticias SP"
-    },
-    {
-      "parameters": {
-        "url": "https://news.google.com/rss/search?q=inteligencia+artificial",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        -48,
-        -400
-      ],
-      "id": "5f0ade62-3602-494d-8103-94d14983e6fc",
+      "id": "a2539cb7-0c78-4d35-a89e-0b090d08e7ea",
       "name": "Noticias IA"
     },
     {
       "parameters": {
-        "maxItems": 15
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        176,
-        -400
-      ],
-      "id": "b3011fd2-2be7-4da7-8517-1edfb2d45e84",
-      "name": "Seleciona apenas 15 das notícias"
-    },
-    {
-      "parameters": {
-        "maxItems": 15
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        208,
-        96
-      ],
-      "id": "1db70e55-dcea-4549-b694-7cfdf8a45d45",
-      "name": "Leleciona apenas 15 das notícias"
-    },
-    {
-      "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemini-flash-lite-latest",
+          "value": "models/gemma-3-1b-it",
           "mode": "list",
-          "cachedResultName": "models/gemini-flash-lite-latest"
+          "cachedResultName": "models/gemma-3-1b-it"
         },
         "messages": {
           "values": [
             {
-              "content": "==Você é um curador de notícias sobre São Paulo capital.\n\nSua tarefa é avaliar o impacto da notícia no dia a dia dos moradores.\n\nResponda SOMENTE em JSON válido.\n\nEscala de relevância (OBRIGATÓRIO seguir):\n- 9 a 10: impacto alto no cotidiano (segurança grave, grandes mudanças no trânsito, alertas climáticos, decisões governamentais importantes)\n- 7 a 8: impacto relevante (trânsito moderado, serviços, clima comum, mudanças locais)\n- 5 a 6: impacto leve (informativo, útil mas não urgente)\n- 3 a 4: curiosidade ou baixo impacto\n- 0 a 2: irrelevante para o dia a dia da cidade\n\nCritérios importantes:\n- Priorize o impacto prático no cotidiano (deslocamento, segurança, clima, serviços)\n- Notícias sobre violência, acidentes graves e protestos tendem a ter alta relevância\n- Previsão do tempo é relevante quando afeta o planejamento do dia\n- Ignore notícias de entretenimento, futebol ou temas sem impacto urbano direto\n\nNotícia:\nTítulo: {{$json.title}}\nDescrição: {{$json.contentSnippet || $json.description}}\nAdicione o link de cada noticia ao final\nLink: {{$json.link}}\n\nResponda exatamente neste formato:\n{\n  \"relevancia\": 0,\n  \"categoria\": \"modelo|empresa|pesquisa|produto|regulacao|outro\",\n  \"motivo\": \"explique em 1 linha objetiva\",\n  \"titulo_traduzido\": \"reescreva em português claro e direto\"\n}"
+              "content": "=Você é um curador de notícias sobre Inteligência Artificial.\n\nSua tarefa é avaliar a importância da notícia para alguém que acompanha tecnologia, inovação e mercado de IA.\n\nResponda SOMENTE em JSON válido.\n\nEscala de relevância (OBRIGATÓRIO seguir):\n- 9 a 10: avanços importantes (novos modelos, lançamentos grandes, mudanças de mercado, decisões de empresas como OpenAI, Google, Meta, Microsoft)\n- 7 a 8: novidades relevantes (novas ferramentas, integrações, melhorias, tendências)\n- 5 a 6: informativo (notícias úteis, mas não impactantes)\n- 3 a 4: curiosidades ou notícias secundárias\n- 0 a 2: irrelevante para IA\n\nCritérios importantes:\n- Priorize avanços tecnológicos reais\n- Notícias sobre novos modelos, benchmarks ou capacidades devem ter nota alta\n- Mudanças de empresas grandes são altamente relevantes\n- Ignore notícias genéricas, vagas ou que só mencionam IA superficialmente\n\nCategorias possíveis (escolha apenas uma):\n- ia_generativa\n- aprendizado_de_maquina\n- visao_computacional\n- etica_e_regulacao\n- aplicacoes_em_setores\n- infraestrutura_e_ferramentas\n- outro\n\nRegras para categoria:\n- ia_generativa: LLMs, agentes, modelos multimodais, geração de texto, imagem, vídeo ou áudio\n- aprendizado_de_maquina: treinamento, inferência, benchmarks, algoritmos, pesquisa técnica geral\n- visao_computacional: imagem, vídeo, reconhecimento visual, percepção\n- etica_e_regulacao: governança, segurança, compliance, leis, transparência, riscos\n- aplicacoes_em_setores: saúde, finanças, educação, indústria, agro, energia, sustentabilidade etc.\n- infraestrutura_e_ferramentas: chips, MLOps, plataformas, APIs, frameworks, cloud, integração\n- outro: apenas se realmente não se encaixar\n\nNotícia:\nTítulo: {{$json.title}}\nDescrição: {{$json.contentSnippet || $json.description}}\nLink: {{$json.link}}\n\nResponda exatamente neste formato:\n{\n  \"relevancia\": 0,\n  \"tipo\": \"noticia|projeto\",\n  \"categoria\": \"ia_generativa|aprendizado_de_maquina|visao_computacional|etica_e_regulacao|aplicacoes_em_setores|infraestrutura_e_ferramentas|outro\",\n  \"motivo\": \"explique em 1 linha objetiva\",\n  \"titulo_traduzido\": \"reescreva em português claro e direto\"\n}"
             }
           ]
         },
@@ -138,43 +36,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.1,
       "position": [
-        416,
-        96
+        1616,
+        240
       ],
-      "id": "852ac351-515e-43dd-a2b0-1068ad7819a1",
-      "name": "Ia para atibuir relevância",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "3vVsD4n8fDH82tAd",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "modelId": {
-          "__rl": true,
-          "value": "models/gemini-flash-lite-latest",
-          "mode": "list",
-          "cachedResultName": "models/gemini-flash-lite-latest"
-        },
-        "messages": {
-          "values": [
-            {
-              "content": "==Você é um curador de notícias sobre Inteligência Artificial.\n\nSua tarefa é avaliar a importância da notícia para alguém que acompanha tecnologia, inovação e mercado de IA.\n\nResponda SOMENTE em JSON válido.\n\nEscala de relevância (OBRIGATÓRIO seguir):\n- 9 a 10: avanços importantes (novos modelos, lançamentos grandes, mudanças de mercado, decisões de empresas como OpenAI, Google, Meta, Microsoft)\n- 7 a 8: novidades relevantes (novas ferramentas, integrações, melhorias, tendências)\n- 5 a 6: informativo (notícias úteis, mas não impactantes)\n- 3 a 4: curiosidades ou notícias secundárias\n- 0 a 2: irrelevante para IA\n\nCritérios importantes:\n- Priorize avanços tecnológicos reais\n- Notícias sobre novos modelos, benchmarks ou capacidades devem ter nota alta\n- Mudanças de empresas grandes (Google, OpenAI, etc.) são altamente relevantes\n- Ignore notícias genéricas, vagas ou que só mencionam IA superficialmente\n\nNotícia:\nTítulo: {{$json.title}}\nDescrição: {{$json.contentSnippet || $json.description}}\nAdicione o link de cada noticia ao final\nLink: {{$json.link}}\n\nResponda exatamente neste formato:\n{\n  \"relevancia\": 0,\n  \"categoria\": \"modelo|empresa|pesquisa|produto|regulacao|outro\",\n  \"motivo\": \"explique em 1 linha objetiva\",\n  \"titulo_traduzido\": \"reescreva em português claro e direto\"\n}"
-            }
-          ]
-        },
-        "builtInTools": {},
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.googleGemini",
-      "typeVersion": 1.1,
-      "position": [
-        368,
-        -400
-      ],
-      "id": "dc24639f-f459-4a84-9085-63e506591eb8",
+      "id": "ef5053e0-c4e0-4dec-8c56-782b92b37c79",
       "name": "Ia para atribuir relevância",
       "credentials": {
         "googlePalmApi": {
@@ -186,29 +51,15 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const original = $json;\nconst texto = $json.content.parts[0].text;\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(texto.replace(/```json|```/g, '').trim());\n} catch (e) {\n  parsed = { relevancia: 0 };\n}\n\nparsed.relevancia_num = Number(parsed.relevancia ?? 0);\n\n// junta os campos originais do RSS com os campos gerados pela IA\nreturn {\n  json: {\n    ...original,\n    ...parsed,\n  }\n};"
+        "jsCode": "const respostaGemini = $json;\nconst texto = respostaGemini?.content?.parts?.[0]?.text || \"\";\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(texto.replace(/```json|```/g, '').trim());\n} catch (e) {\n  parsed = { relevancia: 0 };\n}\n\n// pega o item correto que veio do Merge1\nconst original = $('mescla todas as informações').item.json;\n\nconst linkOriginal = original.link || \"\";\nconst titleOriginal = original.title || \"\";\nconst snippetOriginal = original.contentSnippet || original.description || \"\";\n\nparsed.relevancia_num = Number(parsed.relevancia ?? 0);\n\nreturn {\n  json: {\n    ...original,\n    ...parsed,\n    title: titleOriginal,\n    contentSnippet: snippetOriginal,\n    link: linkOriginal,\n    link_rss: linkOriginal\n  }\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        752,
-        96
+        1968,
+        240
       ],
-      "id": "5e720b09-14d6-4589-99b3-08419d467569",
-      "name": "Formatar saida do filtro"
-    },
-    {
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "const original = $json;\nconst texto = $json.content.parts[0].text;\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(texto.replace(/```json|```/g, '').trim());\n} catch (e) {\n  parsed = { relevancia: 0 };\n}\n\nparsed.relevancia_num = Number(parsed.relevancia ?? 0);\n\n// junta os campos originais do RSS com os campos gerados pela IA\nreturn {\n  json: {\n    ...original,\n    ...parsed,\n  }\n};"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        720,
-        -400
-      ],
-      "id": "5be7b8eb-3e9f-4f31-9a8a-e2bf1c51e3d7",
+      "id": "6f8b0e5f-3738-49ee-8c55-6f18be81c717",
       "name": "Formatar saída do filtro"
     },
     {
@@ -239,45 +90,11 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        928,
-        -400
+        2176,
+        240
       ],
-      "id": "bb76e369-c8be-4357-910d-e0fc39be007e",
+      "id": "1d1815e8-e45d-465c-b60c-7d60dfa7b2b1",
       "name": "Filtra por relevância"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "0299706f-e173-4a46-9ee6-9e701692b652",
-              "leftValue": "={{ $json.relevancia_num }}",
-              "rightValue": "=8",
-              "operator": {
-                "type": "number",
-                "operation": "gte"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.3,
-      "position": [
-        992,
-        96
-      ],
-      "id": "d18f3753-e498-4e8b-9aa1-a2376e647eed",
-      "name": "Filtro por relevância"
     },
     {
       "parameters": {
@@ -286,24 +103,24 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        1264,
-        -416
+        2512,
+        224
       ],
-      "id": "f63b4d39-6b80-44c7-a376-b31055f25019",
+      "id": "10fdc6b2-5727-4fbb-a232-a1e3bb7ed43c",
       "name": "Segundo filtro reduzindo para 3"
     },
     {
       "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemini-flash-latest",
+          "value": "models/gemini-flash-lite-latest",
           "mode": "list",
-          "cachedResultName": "models/gemini-flash-latest"
+          "cachedResultName": "models/gemini-flash-lite-latest"
         },
         "messages": {
           "values": [
             {
-              "content": "==Você é um assistente que resume notícias para Telegram em português do Brasil.\n\nReceba a notícia abaixo:\nTítulo: {{$json.titulo_traduzido || $json.title}}\nDescrição: {{$json.contentSnippet}}\n\nTarefa:\n- Traduza para português se estiver em outro idioma\n- Resuma em no máximo 3 linhas\n- Seja claro e objetivo\n- Comece com 📰\n- NÃO inclua o link na resposta\n- NÃO use HTML\n\nResponda apenas com o texto final da mensagem."
+              "content": "=Você é um assistente que resume notícias para Telegram em português do Brasil.\n\nReceba a notícia abaixo:\nTítulo: {{$json.titulo_traduzido || $json.title}}\nDescrição: {{$json.contentSnippet}}\nCategoria: {{$json.categoria}}\n\nTarefa:\n- Traduza para português se estiver em outro idioma\n- Resuma em no máximo 3 linhas\n- Seja claro e objetivo\n- Comece com 📰\n- A segunda linha deve ser: 🏷️ Categoria: {{$json.categoria}}\n- NÃO inclua o link na resposta\n- NÃO use HTML\n\nResponda apenas com o texto final da mensagem."
             }
           ]
         },
@@ -313,10 +130,10 @@
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.1,
       "position": [
-        1520,
-        -416
+        2768,
+        224
       ],
-      "id": "dfbae2fd-662d-4664-bebb-52de34f07aa7",
+      "id": "251d05a9-ec31-46f3-b878-a0b873af17c6",
       "name": "Deixa a mensagem pronta para o envio",
       "credentials": {
         "googlePalmApi": {
@@ -327,41 +144,8 @@
     },
     {
       "parameters": {
-        "modelId": {
-          "__rl": true,
-          "value": "models/gemini-2.5-flash-lite",
-          "mode": "list",
-          "cachedResultName": "models/gemini-2.5-flash-lite"
-        },
-        "messages": {
-          "values": [
-            {
-              "content": "==Você é um assistente que resume notícias para Telegram em português do Brasil.\n\nReceba a notícia abaixo:\nTítulo: {{$json.titulo_traduzido || $json.title}}\nDescrição: {{$json.contentSnippet}}\n\nTarefa:\n- Traduza para português se estiver em outro idioma\n- Resuma em no máximo 3 linhas\n- Seja claro e objetivo\n- Comece com 📰\n- NÃO inclua o link na resposta\n- NÃO use HTML\n\nResponda apenas com o texto final da mensagem."
-            }
-          ]
-        },
-        "builtInTools": {},
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.googleGemini",
-      "typeVersion": 1.1,
-      "position": [
-        1440,
-        80
-      ],
-      "id": "263e78e3-783d-453b-8165-72abf0a62c14",
-      "name": "Deixa a mensgem pronta para o envio",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "3vVsD4n8fDH82tAd",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
-    },
-    {
-      "parameters": {
         "chatId": "1476658940",
-        "text": "={{ $json.texto_final + \"\\n\\n🔗 <a href=\\\"\" + $json.link + \"\\\">Ler notícia</a>\" }}",
+        "text": "={{ $json.texto_final + \"\\n📡 Fonte: \" + $json.fonte + \"\\n🔗 <a href=\\\"\" + $json.link + \"\\\">Ler notícia</a>\" }}",
         "additionalFields": {
           "parse_mode": "HTML"
         }
@@ -369,10 +153,10 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1984,
-        -320
+        3280,
+        224
       ],
-      "id": "388593ca-ae3e-40a6-8326-3360168d7dbd",
+      "id": "920388b0-d510-4910-b2cb-8d49966c5582",
       "name": "Send a text message",
       "webhookId": "9768b80d-b338-4540-886a-93f5105053dc",
       "credentials": {
@@ -384,119 +168,370 @@
     },
     {
       "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const partes = $json?.content?.parts;\nconst texto = (partes && partes[0]?.text) ? partes[0].text.trim() : \"📰 Notícia\";\n\n// Pega o item do node anterior à IA de resumo\nconst itemAnterior = $('Segundo filtro reduzindo para 3').item;\nconst link = itemAnterior?.json?.link || \"\";\n\n// Descobre a fonte pelo domínio do link\nconst fonte =\n  link.includes('techcrunch.com') ? 'TechCrunch' :\n  link.includes('artificialintelligence-news.com') ? 'AI News' :\n  link.includes('venturebeat.com') ? 'VentureBeat' :\n  link.includes('thenextweb.com') ? 'The Next Web' :\n  link.includes('huggingface.co') ? 'Hugging Face' :\n  'Fonte desconhecida';\n\n// Remove qualquer linha de link que a IA tenha colocado por conta própria\nconst textoSemLink = texto\n  .replace(/^🔗.*$/gim, '')\n  .replace(/^Link:.*$/gim, '')\n  .replace(/^LINK:.*$/gim, '')\n  .trim();\n\nreturn {\n  json: {\n    texto_final: textoSemLink,\n    link,\n    fonte\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3088,
+        224
+      ],
+      "id": "a3b89895-cef6-4624-8c5b-cf84fa3c9223",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "1476658940",
+        "text": "={{ $json.content.parts[0].text }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3840,
+        416
+      ],
+      "id": "bcd6e83e-1740-40eb-af0f-567b1698901d",
+      "name": "Send a text message1",
+      "webhookId": "02caed81-0af3-46a5-8054-80499bfdfb21",
+      "credentials": {
+        "telegramApi": {
+          "id": "XkpwS4WbwQQveVFw",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://techcrunch.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        -112
+      ],
+      "id": "b522ef39-4a8a-42a3-912b-08edf374a6ee",
+      "name": "Noticias IA1"
+    },
+    {
+      "parameters": {
+        "url": "https://venturebeat.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        32
+      ],
+      "id": "7c250ded-ab02-4471-94b4-990b618d220e",
+      "name": "Noticias IA2"
+    },
+    {
+      "parameters": {
+        "url": "https://www.thenextweb.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        176
+      ],
+      "id": "ff14e69e-c813-4886-8cdb-99bc4b8e5902",
+      "name": "Noticias IA3"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        272
+      ],
+      "id": "64e7c65d-7492-4e20-a160-c5f5c21438b4",
+      "name": "Ativação semanal - segunda 7h"
+    },
+    {
+      "parameters": {
+        "url": "https://huggingface.co/blog/feed.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        336
+      ],
+      "id": "cbb32a93-ae48-4c92-a52d-3bf30a0b4cf8",
+      "name": "Noticia projetos e etc"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        784,
+        -64
+      ],
+      "id": "0354016f-1a6c-4742-a285-18fb8d54ac83",
+      "name": "Junta todos em um só"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        976,
+        -32
+      ],
+      "id": "d1ee3685-ed79-46f5-99c6-ab6530cc6978",
+      "name": "filtra 15 projetos"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        272
+      ],
+      "id": "2c66f584-220e-49d7-aa87-1320c9039bb2",
+      "name": "mescla todas as informações"
+    },
+    {
+      "parameters": {
+        "url": "https://openai.com/blog/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        480
+      ],
+      "id": "af60e05f-c75b-4ff0-afcb-51c166557cc0",
+      "name": "Noticia projetos e etc1"
+    },
+    {
+      "parameters": {
+        "url": "https://deepmind.google/blog/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        624
+      ],
+      "id": "e8e13d19-26c9-4413-a964-4367ccf28d26",
+      "name": "Noticia projetos e etc2"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        752,
+        464
+      ],
+      "id": "f6ea1d6c-ae9a-4d84-a755-1704073b8ad1",
+      "name": "Junta todos em um só2"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        288
+      ],
+      "id": "799baada-07d3-49e2-b221-d6ab70fe7fdd",
+      "name": "filtra 15 projetos2"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        400,
+        32
+      ],
+      "id": "b257d448-3585-4985-bef2-16583db89df3",
+      "name": "Seleciona apenas 5"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -112
+      ],
+      "id": "947e01de-d5e9-4657-9d2e-16ad9a47e9bf",
+      "name": "Seleciona apenas "
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        400,
+        176
+      ],
+      "id": "f07453e1-d7cb-4a0e-b70b-66a6ae32c9d0",
+      "name": "Seleciona apenas 6"
+    },
+    {
+      "parameters": {
         "maxItems": 3
       },
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        1248,
-        80
+        400,
+        -256
       ],
-      "id": "1265f526-b874-47fa-ae1a-405766c0f6a8",
-      "name": "Segundo filtro reduzindo para "
+      "id": "f4c44e1b-0b3a-4846-ac5f-c44289d4d267",
+      "name": "Seleciona apenas 3"
     },
     {
       "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// O texto do resumo vem da IA (node atual)\nconst partes = $json?.content?.parts;\nconst texto = (partes && partes[0]?.text) ? partes[0].text : \"📰 Notícia\";\n\n// O link precisa ser buscado do node ANTES da IA de resumo, onde ele ainda existe\nconst itemAnterior = $('Segundo filtro reduzindo para 3').item;\nconst link = itemAnterior?.json?.link || \"\";\n\nreturn {\n  json: {\n    texto_final: texto,\n    link: link\n  }\n};"
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        400,
+        336
+      ],
+      "id": "3195e21f-48a0-45a1-a2f6-2f4dbae4f86b",
+      "name": "Seleciona apenas 10"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        400,
+        480
+      ],
+      "id": "e84fde5f-b93d-4af8-87ca-997dff3e0449",
+      "name": "Seleciona apenas 11"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        400,
+        624
+      ],
+      "id": "c2886289-233b-4745-9618-fa7cb6b7f7ab",
+      "name": "Seleciona apenas 12"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst textos = items.map(item => {\n  const texto = item.json.texto_final || \"\";\n  const categoria = item.json.categoria || \"outro\";\n  const fonte = item.json.fonte || \"Fonte desconhecida\";\n  const link = item.json.link || \"\";\n\n  return `Categoria: ${categoria}\nFonte: ${fonte}\nResumo:\n${texto}\nLink: ${link}`;\n});\n\nreturn [\n  {\n    json: {\n      textos\n    }\n  }\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1824,
-        -160
+        3280,
+        400
       ],
-      "id": "665f1c13-d15d-4890-92e7-7b9a1848d7cd",
-      "name": "Code in JavaScript"
+      "id": "6e2a2544-9d4d-44b7-9d62-a558373d33fb",
+      "name": "Preparar análise da semana"
     },
     {
       "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "// O texto do resumo vem da IA (node atual)\nconst partes = $json?.content?.parts;\nconst texto = (partes && partes[0]?.text) ? partes[0].text : \"📰 Notícia\";\n\n// O link precisa ser buscado do node ANTES da IA de resumo, onde ele ainda existe\nconst itemAnterior = $('Segundo filtro reduzindo para ').item;\nconst link = itemAnterior?.json?.link || \"\";\n\nreturn {\n  json: {\n    texto_final: texto,\n    link: link\n  }\n};"
+        "maxItems": 10
       },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
       "position": [
-        1744,
-        272
+        976,
+        480
       ],
-      "id": "92c78d28-cf29-4508-bd25-386022151546",
-      "name": "Code in JavaScript1"
+      "id": "8f1f53db-099b-4837-b04c-23efb51759b7",
+      "name": "filtra para 10 projetos"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-flash-lite-latest",
+          "mode": "list",
+          "cachedResultName": "models/gemini-flash-lite-latest"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Você é um analista de tendências em Inteligência Artificial.\n\nCom base nas notícias abaixo:\n{{$json.textos.join(\"\\n\\n====================\\n\\n\")}}\n\nEscreva um texto curto em português contendo:\n- a principal tendência observada no conjunto\n- uma explicação objetiva do porquê ela se destaca\n- uma oportunidade ou insight para estudantes, profissionais ou comunidades como o Inteli Academy\n\nRegras:\n- no máximo 5 linhas\n- não use HTML\n- seja específico\n- não invente fatos além do que aparece nas notícias\n\nComece exatamente com:\n📊 Análise da semana:"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        3488,
+        416
+      ],
+      "id": "cfd12636-ecb7-49e0-9df7-4c387318d2af",
+      "name": "📊 Análise da semana",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "3vVsD4n8fDH82tAd",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
     }
   ],
   "pinData": {},
   "connections": {
-    "Ativação 20hrs - todos os dias": {
-      "main": [
-        [
-          {
-            "node": "Noticias IA",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Ativação 6hrs - todos os dias": {
-      "main": [
-        [
-          {
-            "node": "Noticias SP",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Noticias SP": {
-      "main": [
-        [
-          {
-            "node": "Leleciona apenas 15 das notícias",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Noticias IA": {
       "main": [
         [
           {
-            "node": "Seleciona apenas 15 das notícias",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Seleciona apenas 15 das notícias": {
-      "main": [
-        [
-          {
-            "node": "Ia para atribuir relevância",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Leleciona apenas 15 das notícias": {
-      "main": [
-        [
-          {
-            "node": "Ia para atibuir relevância",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Ia para atibuir relevância": {
-      "main": [
-        [
-          {
-            "node": "Formatar saida do filtro",
+            "node": "Seleciona apenas 3",
             "type": "main",
             "index": 0
           }
@@ -508,17 +543,6 @@
         [
           {
             "node": "Formatar saída do filtro",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Formatar saida do filtro": {
-      "main": [
-        [
-          {
-            "node": "Filtro por relevância",
             "type": "main",
             "index": 0
           }
@@ -547,17 +571,6 @@
         ]
       ]
     },
-    "Filtro por relevância": {
-      "main": [
-        [
-          {
-            "node": "Segundo filtro reduzindo para ",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Segundo filtro reduzindo para 3": {
       "main": [
         [
@@ -580,11 +593,16 @@
         ]
       ]
     },
-    "Deixa a mensgem pronta para o envio": {
+    "Code in JavaScript": {
       "main": [
         [
           {
-            "node": "Code in JavaScript1",
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Preparar análise da semana",
             "type": "main",
             "index": 0
           }
@@ -596,29 +614,268 @@
         []
       ]
     },
-    "Segundo filtro reduzindo para ": {
+    "Noticias IA1": {
       "main": [
         [
           {
-            "node": "Deixa a mensgem pronta para o envio",
+            "node": "Seleciona apenas ",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code in JavaScript": {
+    "Noticias IA2": {
       "main": [
         [
           {
-            "node": "Send a text message",
+            "node": "Seleciona apenas 5",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code in JavaScript1": {
+    "Noticias IA3": {
+      "main": [
+        [
+          {
+            "node": "Seleciona apenas 6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ativação semanal - segunda 7h": {
+      "main": [
+        [
+          {
+            "node": "Noticias IA",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Noticias IA1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Noticias IA2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Noticias IA3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Noticia projetos e etc",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Noticia projetos e etc1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Noticia projetos e etc2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noticia projetos e etc": {
+      "main": [
+        [
+          {
+            "node": "Seleciona apenas 10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Junta todos em um só": {
+      "main": [
+        [
+          {
+            "node": "filtra 15 projetos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filtra 15 projetos": {
+      "main": [
+        [
+          {
+            "node": "mescla todas as informações",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mescla todas as informações": {
+      "main": [
+        [
+          {
+            "node": "filtra 15 projetos2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noticia projetos e etc1": {
+      "main": [
+        [
+          {
+            "node": "Seleciona apenas 11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noticia projetos e etc2": {
+      "main": [
+        [
+          {
+            "node": "Seleciona apenas 12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Junta todos em um só2": {
+      "main": [
+        [
+          {
+            "node": "filtra para 10 projetos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filtra 15 projetos2": {
+      "main": [
+        [
+          {
+            "node": "Ia para atribuir relevância",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas 5": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas ": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas 6": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas 3": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas 10": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas 11": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Seleciona apenas 12": {
+      "main": [
+        [
+          {
+            "node": "Junta todos em um só2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Preparar análise da semana": {
+      "main": [
+        [
+          {
+            "node": "📊 Análise da semana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filtra para 10 projetos": {
+      "main": [
+        [
+          {
+            "node": "mescla todas as informações",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "📊 Análise da semana": {
       "main": [
         [
           {
@@ -630,16 +887,16 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "23fe8fa1-659f-4ba5-83dd-5bc81c3213da",
+  "versionId": "5d475eee-2c84-4adf-b5d1-808f06374ce3",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "5afbcb84ddab30c934af0d5bad0f5b1b88b775313f168e39992188d6fd020c56"
   },
-  "id": "VhK1T6f9k3oNKm8E",
+  "id": "rUaNb8F8DtDs0e4r",
   "tags": []
 }
