@@ -3,25 +3,272 @@
   "nodes": [
     {
       "parameters": {
-        "url": "https://www.artificialintelligence-news.com/feed/",
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -272,
+        272
+      ],
+      "id": "64e7c65d-7492-4e20-a160-c5f5c21438b4",
+      "name": "Ativação semanal - segunda 7h"
+    },
+    {
+      "parameters": {
+        "url": "https://techcrunch.com/feed/",
         "options": {}
       },
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        176,
-        -256
+        208,
+        -112
       ],
-      "id": "a2539cb7-0c78-4d35-a89e-0b090d08e7ea",
-      "name": "Noticias IA"
+      "id": "b522ef39-4a8a-42a3-912b-08edf374a6ee",
+      "name": "RSS - TechCrunch"
+    },
+    {
+      "parameters": {
+        "url": "https://venturebeat.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        32
+      ],
+      "id": "7c250ded-ab02-4471-94b4-990b618d220e",
+      "name": "RSS - VentureBeat"
+    },
+    {
+      "parameters": {
+        "url": "https://www.thenextweb.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        176
+      ],
+      "id": "ff14e69e-c813-4886-8cdb-99bc4b8e5902",
+      "name": "RSS - The Next Web"
+    },
+    {
+      "parameters": {
+        "url": "https://huggingface.co/blog/feed.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        432
+      ],
+      "id": "cbb32a93-ae48-4c92-a52d-3bf30a0b4cf8",
+      "name": "RSS - Hugging Face Blog"
+    },
+    {
+      "parameters": {
+        "url": "https://openai.com/blog/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        576
+      ],
+      "id": "af60e05f-c75b-4ff0-afcb-51c166557cc0",
+      "name": "RSS - OpenAI Blog"
+    },
+    {
+      "parameters": {
+        "url": "https://deepmind.google/blog/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        720
+      ],
+      "id": "e8e13d19-26c9-4413-a964-4367ccf28d26",
+      "name": "RSS - DeepMind Blog"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        -112
+      ],
+      "id": "947e01de-d5e9-4657-9d2e-16ad9a47e9bf",
+      "name": "Limite - TechCrunch - 5"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        32
+      ],
+      "id": "b257d448-3585-4985-bef2-16583db89df3",
+      "name": "Limite - VentureBeat - 5"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        176
+      ],
+      "id": "f07453e1-d7cb-4a0e-b70b-66a6ae32c9d0",
+      "name": "Limite - The Next Web - 5"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        432
+      ],
+      "id": "3195e21f-48a0-45a1-a2f6-2f4dbae4f86b",
+      "name": "Limite - Hugging Face - 10"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        576
+      ],
+      "id": "e84fde5f-b93d-4af8-87ca-997dff3e0449",
+      "name": "Limite - OpenAI  - 10"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        720
+      ],
+      "id": "c2886289-233b-4745-9618-fa7cb6b7f7ab",
+      "name": "Limite - DeepMind - 10"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        768,
+        -32
+      ],
+      "id": "0354016f-1a6c-4742-a285-18fb8d54ac83",
+      "name": "Merge - Notícias"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        768,
+        480
+      ],
+      "id": "f6ea1d6c-ae9a-4d84-a755-1704073b8ad1",
+      "name": "Merge - Projetos"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        272
+      ],
+      "id": "2c66f584-220e-49d7-aa87-1320c9039bb2",
+      "name": "Merge - Notícias + Projetos"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        976,
+        0
+      ],
+      "id": "d1ee3685-ed79-46f5-99c6-ab6530cc6978",
+      "name": "Limite final - Notícias - 15"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        976,
+        496
+      ],
+      "id": "8f1f53db-099b-4837-b04c-23efb51759b7",
+      "name": "Limite final - Projetos - 15"
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        272
+      ],
+      "id": "799baada-07d3-49e2-b221-d6ab70fe7fdd",
+      "name": "Limite geral antes da IA - 15"
     },
     {
       "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemma-3-1b-it",
+          "value": "models/gemini-2.5-flash",
           "mode": "list",
-          "cachedResultName": "models/gemma-3-1b-it"
+          "cachedResultName": "models/gemini-2.5-flash"
         },
         "messages": {
           "values": [
@@ -37,10 +284,10 @@
       "typeVersion": 1.1,
       "position": [
         1616,
-        240
+        272
       ],
       "id": "ef5053e0-c4e0-4dec-8c56-782b92b37c79",
-      "name": "Ia para atribuir relevância",
+      "name": "Agente IA - Curadoria e Relevância",
       "credentials": {
         "googlePalmApi": {
           "id": "3vVsD4n8fDH82tAd",
@@ -51,16 +298,16 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const respostaGemini = $json;\nconst texto = respostaGemini?.content?.parts?.[0]?.text || \"\";\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(texto.replace(/```json|```/g, '').trim());\n} catch (e) {\n  parsed = { relevancia: 0 };\n}\n\n// pega o item correto que veio do Merge1\nconst original = $('mescla todas as informações').item.json;\n\nconst linkOriginal = original.link || \"\";\nconst titleOriginal = original.title || \"\";\nconst snippetOriginal = original.contentSnippet || original.description || \"\";\n\nparsed.relevancia_num = Number(parsed.relevancia ?? 0);\n\nreturn {\n  json: {\n    ...original,\n    ...parsed,\n    title: titleOriginal,\n    contentSnippet: snippetOriginal,\n    link: linkOriginal,\n    link_rss: linkOriginal\n  }\n};"
+        "jsCode": "const respostaGemini = $json;\nconst texto = respostaGemini?.content?.parts?.[0]?.text || \"\";\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(texto.replace(/```json|```/g, '').trim());\n} catch (e) {\n  parsed = { relevancia: 0 };\n}\n\n// pega o item correto que veio do Merge1\nconst original = $('Merge - Notícias + Projetos').item.json;\n\nconst linkOriginal = original.link || \"\";\nconst titleOriginal = original.title || \"\";\nconst snippetOriginal = original.contentSnippet || original.description || \"\";\n\nparsed.relevancia_num = Number(parsed.relevancia ?? 0);\n\nreturn {\n  json: {\n    ...original,\n    ...parsed,\n    title: titleOriginal,\n    contentSnippet: snippetOriginal,\n    link: linkOriginal,\n    link_rss: linkOriginal\n  }\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1968,
-        240
+        272
       ],
       "id": "6f8b0e5f-3738-49ee-8c55-6f18be81c717",
-      "name": "Formatar saída do filtro"
+      "name": "Code - Normalizar resposta da IA"
     },
     {
       "parameters": {
@@ -91,10 +338,10 @@
       "typeVersion": 2.3,
       "position": [
         2176,
-        240
+        272
       ],
       "id": "1d1815e8-e45d-465c-b60c-7d60dfa7b2b1",
-      "name": "Filtra por relevância"
+      "name": "IF - Relevância >= 8"
     },
     {
       "parameters": {
@@ -104,18 +351,18 @@
       "typeVersion": 1,
       "position": [
         2512,
-        224
+        256
       ],
       "id": "10fdc6b2-5727-4fbb-a232-a1e3bb7ed43c",
-      "name": "Segundo filtro reduzindo para 3"
+      "name": "Limite - Top 3 Notícias"
     },
     {
       "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemini-flash-lite-latest",
+          "value": "models/gemini-2.0-flash",
           "mode": "list",
-          "cachedResultName": "models/gemini-flash-lite-latest"
+          "cachedResultName": "models/gemini-2.0-flash"
         },
         "messages": {
           "values": [
@@ -131,16 +378,30 @@
       "typeVersion": 1.1,
       "position": [
         2768,
-        224
+        256
       ],
       "id": "251d05a9-ec31-46f3-b878-a0b873af17c6",
-      "name": "Deixa a mensagem pronta para o envio",
+      "name": "Agente IA - Resumo para Telegram",
       "credentials": {
         "googlePalmApi": {
           "id": "3vVsD4n8fDH82tAd",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const partes = $json?.content?.parts;\nconst texto = (partes && partes[0]?.text) ? partes[0].text.trim() : \"📰 Notícia\";\n\n// Pega o item do node anterior à IA de resumo\nconst itemAnterior = $('Limite - Top 3 Notícias').item;\nconst link = itemAnterior?.json?.link || \"\";\n\n// Descobre a fonte pelo domínio do link\nconst fonte =\n  link.includes('techcrunch.com') ? 'TechCrunch' :\n  link.includes('artificialintelligence-news.com') ? 'AI News' :\n  link.includes('venturebeat.com') ? 'VentureBeat' :\n  link.includes('thenextweb.com') ? 'The Next Web' :\n  link.includes('huggingface.co') ? 'Hugging Face' :\n  'Fonte desconhecida';\n\n// Remove qualquer linha de link que a IA tenha colocado por conta própria\nconst textoSemLink = texto\n  .replace(/^🔗.*$/gim, '')\n  .replace(/^Link:.*$/gim, '')\n  .replace(/^LINK:.*$/gim, '')\n  .trim();\n\nreturn {\n  json: {\n    texto_final: textoSemLink,\n    link,\n    fonte\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3088,
+        256
+      ],
+      "id": "a3b89895-cef6-4624-8c5b-cf84fa3c9223",
+      "name": "Code - Limpar resumo e identificar fonte"
     },
     {
       "parameters": {
@@ -154,10 +415,10 @@
       "typeVersion": 1.2,
       "position": [
         3280,
-        224
+        256
       ],
       "id": "920388b0-d510-4910-b2cb-8d49966c5582",
-      "name": "Send a text message",
+      "name": "Telegram - Enviar notícias",
       "webhookId": "9768b80d-b338-4540-886a-93f5105053dc",
       "credentials": {
         "telegramApi": {
@@ -168,336 +429,24 @@
     },
     {
       "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "const partes = $json?.content?.parts;\nconst texto = (partes && partes[0]?.text) ? partes[0].text.trim() : \"📰 Notícia\";\n\n// Pega o item do node anterior à IA de resumo\nconst itemAnterior = $('Segundo filtro reduzindo para 3').item;\nconst link = itemAnterior?.json?.link || \"\";\n\n// Descobre a fonte pelo domínio do link\nconst fonte =\n  link.includes('techcrunch.com') ? 'TechCrunch' :\n  link.includes('artificialintelligence-news.com') ? 'AI News' :\n  link.includes('venturebeat.com') ? 'VentureBeat' :\n  link.includes('thenextweb.com') ? 'The Next Web' :\n  link.includes('huggingface.co') ? 'Hugging Face' :\n  'Fonte desconhecida';\n\n// Remove qualquer linha de link que a IA tenha colocado por conta própria\nconst textoSemLink = texto\n  .replace(/^🔗.*$/gim, '')\n  .replace(/^Link:.*$/gim, '')\n  .replace(/^LINK:.*$/gim, '')\n  .trim();\n\nreturn {\n  json: {\n    texto_final: textoSemLink,\n    link,\n    fonte\n  }\n};"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        3088,
-        224
-      ],
-      "id": "a3b89895-cef6-4624-8c5b-cf84fa3c9223",
-      "name": "Code in JavaScript"
-    },
-    {
-      "parameters": {
-        "chatId": "1476658940",
-        "text": "={{ $json.content.parts[0].text }}",
-        "additionalFields": {
-          "parse_mode": "HTML"
-        }
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        3840,
-        416
-      ],
-      "id": "bcd6e83e-1740-40eb-af0f-567b1698901d",
-      "name": "Send a text message1",
-      "webhookId": "02caed81-0af3-46a5-8054-80499bfdfb21",
-      "credentials": {
-        "telegramApi": {
-          "id": "XkpwS4WbwQQveVFw",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "url": "https://techcrunch.com/feed/",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        176,
-        -112
-      ],
-      "id": "b522ef39-4a8a-42a3-912b-08edf374a6ee",
-      "name": "Noticias IA1"
-    },
-    {
-      "parameters": {
-        "url": "https://venturebeat.com/feed/",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        176,
-        32
-      ],
-      "id": "7c250ded-ab02-4471-94b4-990b618d220e",
-      "name": "Noticias IA2"
-    },
-    {
-      "parameters": {
-        "url": "https://www.thenextweb.com/feed/",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        176,
-        176
-      ],
-      "id": "ff14e69e-c813-4886-8cdb-99bc4b8e5902",
-      "name": "Noticias IA3"
-    },
-    {
-      "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "weeks",
-              "triggerAtDay": [
-                1
-              ],
-              "triggerAtHour": 7
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.3,
-      "position": [
-        -304,
-        272
-      ],
-      "id": "64e7c65d-7492-4e20-a160-c5f5c21438b4",
-      "name": "Ativação semanal - segunda 7h"
-    },
-    {
-      "parameters": {
-        "url": "https://huggingface.co/blog/feed.xml",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        176,
-        336
-      ],
-      "id": "cbb32a93-ae48-4c92-a52d-3bf30a0b4cf8",
-      "name": "Noticia projetos e etc"
-    },
-    {
-      "parameters": {
-        "numberInputs": 4
-      },
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        784,
-        -64
-      ],
-      "id": "0354016f-1a6c-4742-a285-18fb8d54ac83",
-      "name": "Junta todos em um só"
-    },
-    {
-      "parameters": {
-        "maxItems": 15
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        976,
-        -32
-      ],
-      "id": "d1ee3685-ed79-46f5-99c6-ab6530cc6978",
-      "name": "filtra 15 projetos"
-    },
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        1200,
-        272
-      ],
-      "id": "2c66f584-220e-49d7-aa87-1320c9039bb2",
-      "name": "mescla todas as informações"
-    },
-    {
-      "parameters": {
-        "url": "https://openai.com/blog/rss.xml",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        176,
-        480
-      ],
-      "id": "af60e05f-c75b-4ff0-afcb-51c166557cc0",
-      "name": "Noticia projetos e etc1"
-    },
-    {
-      "parameters": {
-        "url": "https://deepmind.google/blog/rss.xml",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.rssFeedRead",
-      "typeVersion": 1.2,
-      "position": [
-        176,
-        624
-      ],
-      "id": "e8e13d19-26c9-4413-a964-4367ccf28d26",
-      "name": "Noticia projetos e etc2"
-    },
-    {
-      "parameters": {
-        "numberInputs": 3
-      },
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        752,
-        464
-      ],
-      "id": "f6ea1d6c-ae9a-4d84-a755-1704073b8ad1",
-      "name": "Junta todos em um só2"
-    },
-    {
-      "parameters": {
-        "maxItems": 15
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        1408,
-        288
-      ],
-      "id": "799baada-07d3-49e2-b221-d6ab70fe7fdd",
-      "name": "filtra 15 projetos2"
-    },
-    {
-      "parameters": {
-        "maxItems": 5
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        32
-      ],
-      "id": "b257d448-3585-4985-bef2-16583db89df3",
-      "name": "Seleciona apenas 5"
-    },
-    {
-      "parameters": {
-        "maxItems": 5
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        -112
-      ],
-      "id": "947e01de-d5e9-4657-9d2e-16ad9a47e9bf",
-      "name": "Seleciona apenas "
-    },
-    {
-      "parameters": {
-        "maxItems": 5
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        176
-      ],
-      "id": "f07453e1-d7cb-4a0e-b70b-66a6ae32c9d0",
-      "name": "Seleciona apenas 6"
-    },
-    {
-      "parameters": {
-        "maxItems": 3
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        -256
-      ],
-      "id": "f4c44e1b-0b3a-4846-ac5f-c44289d4d267",
-      "name": "Seleciona apenas 3"
-    },
-    {
-      "parameters": {
-        "maxItems": 10
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        336
-      ],
-      "id": "3195e21f-48a0-45a1-a2f6-2f4dbae4f86b",
-      "name": "Seleciona apenas 10"
-    },
-    {
-      "parameters": {
-        "maxItems": 10
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        480
-      ],
-      "id": "e84fde5f-b93d-4af8-87ca-997dff3e0449",
-      "name": "Seleciona apenas 11"
-    },
-    {
-      "parameters": {
-        "maxItems": 10
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        400,
-        624
-      ],
-      "id": "c2886289-233b-4745-9618-fa7cb6b7f7ab",
-      "name": "Seleciona apenas 12"
-    },
-    {
-      "parameters": {
         "jsCode": "const items = $input.all();\n\nconst textos = items.map(item => {\n  const texto = item.json.texto_final || \"\";\n  const categoria = item.json.categoria || \"outro\";\n  const fonte = item.json.fonte || \"Fonte desconhecida\";\n  const link = item.json.link || \"\";\n\n  return `Categoria: ${categoria}\nFonte: ${fonte}\nResumo:\n${texto}\nLink: ${link}`;\n});\n\nreturn [\n  {\n    json: {\n      textos\n    }\n  }\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         3280,
-        400
+        432
       ],
       "id": "6e2a2544-9d4d-44b7-9d62-a558373d33fb",
-      "name": "Preparar análise da semana"
-    },
-    {
-      "parameters": {
-        "maxItems": 10
-      },
-      "type": "n8n-nodes-base.limit",
-      "typeVersion": 1,
-      "position": [
-        976,
-        480
-      ],
-      "id": "8f1f53db-099b-4837-b04c-23efb51759b7",
-      "name": "filtra para 10 projetos"
+      "name": "Code - Preparar contexto da análise semanal"
     },
     {
       "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemini-flash-lite-latest",
+          "value": "models/gemini-2.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "models/gemini-flash-lite-latest"
+          "cachedResultName": "models/gemini-2.5-flash-lite"
         },
         "messages": {
           "values": [
@@ -513,373 +462,469 @@
       "typeVersion": 1.1,
       "position": [
         3488,
-        416
+        448
       ],
       "id": "cfd12636-ecb7-49e0-9df7-4c387318d2af",
-      "name": "📊 Análise da semana",
+      "name": "Agente IA - Tendências da Semana",
       "credentials": {
         "googlePalmApi": {
           "id": "3vVsD4n8fDH82tAd",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
+    },
+    {
+      "parameters": {
+        "chatId": "1476658940",
+        "text": "={{ $json.content.parts[0].text }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3840,
+        448
+      ],
+      "id": "bcd6e83e-1740-40eb-af0f-567b1698901d",
+      "name": "Telegram - Enviar análise semanal",
+      "webhookId": "02caed81-0af3-46a5-8054-80499bfdfb21",
+      "credentials": {
+        "telegramApi": {
+          "id": "XkpwS4WbwQQveVFw",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Acionador",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -304,
+        432
+      ],
+      "typeVersion": 1,
+      "id": "1380ad2f-aa2d-4ffe-9fbe-813b8156ff3b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## RSS \n**Notícias**\n",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        208,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "e0552c0c-cb55-41ff-a312-91dc28781a9a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## RSS \n**Blogs e paltaformas de IA**",
+        "height": 80,
+        "width": 214
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        208,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "2b04e57d-7b93-41f6-a520-c9a5b1ecd983",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "url": "=https://www.artificialintelligence-news.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        -256
+      ],
+      "id": "a2539cb7-0c78-4d35-a89e-0b090d08e7ea",
+      "name": "RSS - AI News"
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        -256
+      ],
+      "id": "f4c44e1b-0b3a-4846-ac5f-c44289d4d267",
+      "name": "Limite - AI News - 5"
     }
   ],
   "pinData": {},
   "connections": {
-    "Noticias IA": {
-      "main": [
-        [
-          {
-            "node": "Seleciona apenas 3",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Ia para atribuir relevância": {
-      "main": [
-        [
-          {
-            "node": "Formatar saída do filtro",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Formatar saída do filtro": {
-      "main": [
-        [
-          {
-            "node": "Filtra por relevância",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Filtra por relevância": {
-      "main": [
-        [
-          {
-            "node": "Segundo filtro reduzindo para 3",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Segundo filtro reduzindo para 3": {
-      "main": [
-        [
-          {
-            "node": "Deixa a mensagem pronta para o envio",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Deixa a mensagem pronta para o envio": {
-      "main": [
-        [
-          {
-            "node": "Code in JavaScript",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code in JavaScript": {
-      "main": [
-        [
-          {
-            "node": "Send a text message",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Preparar análise da semana",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a text message": {
-      "main": [
-        []
-      ]
-    },
-    "Noticias IA1": {
-      "main": [
-        [
-          {
-            "node": "Seleciona apenas ",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Noticias IA2": {
-      "main": [
-        [
-          {
-            "node": "Seleciona apenas 5",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Noticias IA3": {
-      "main": [
-        [
-          {
-            "node": "Seleciona apenas 6",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Ativação semanal - segunda 7h": {
       "main": [
         [
           {
-            "node": "Noticias IA",
+            "node": "RSS - TechCrunch",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Noticias IA1",
+            "node": "RSS - VentureBeat",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Noticias IA2",
+            "node": "RSS - The Next Web",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Noticias IA3",
+            "node": "RSS - Hugging Face Blog",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Noticia projetos e etc",
+            "node": "RSS - OpenAI Blog",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Noticia projetos e etc1",
+            "node": "RSS - DeepMind Blog",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Noticia projetos e etc2",
+            "node": "RSS - AI News",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Noticia projetos e etc": {
+    "RSS - TechCrunch": {
       "main": [
         [
           {
-            "node": "Seleciona apenas 10",
+            "node": "Limite - TechCrunch - 5",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Junta todos em um só": {
+    "RSS - VentureBeat": {
       "main": [
         [
           {
-            "node": "filtra 15 projetos",
+            "node": "Limite - VentureBeat - 5",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "filtra 15 projetos": {
+    "RSS - The Next Web": {
       "main": [
         [
           {
-            "node": "mescla todas as informações",
+            "node": "Limite - The Next Web - 5",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "mescla todas as informações": {
+    "RSS - Hugging Face Blog": {
       "main": [
         [
           {
-            "node": "filtra 15 projetos2",
+            "node": "Limite - Hugging Face - 10",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Noticia projetos e etc1": {
+    "RSS - OpenAI Blog": {
       "main": [
         [
           {
-            "node": "Seleciona apenas 11",
+            "node": "Limite - OpenAI  - 10",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Noticia projetos e etc2": {
+    "RSS - DeepMind Blog": {
       "main": [
         [
           {
-            "node": "Seleciona apenas 12",
+            "node": "Limite - DeepMind - 10",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Junta todos em um só2": {
+    "Limite - TechCrunch - 5": {
       "main": [
         [
           {
-            "node": "filtra para 10 projetos",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "filtra 15 projetos2": {
-      "main": [
-        [
-          {
-            "node": "Ia para atribuir relevância",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Seleciona apenas 5": {
-      "main": [
-        [
-          {
-            "node": "Junta todos em um só",
-            "type": "main",
-            "index": 2
-          }
-        ]
-      ]
-    },
-    "Seleciona apenas ": {
-      "main": [
-        [
-          {
-            "node": "Junta todos em um só",
+            "node": "Merge - Notícias",
             "type": "main",
             "index": 1
           }
         ]
       ]
     },
-    "Seleciona apenas 6": {
+    "Limite - VentureBeat - 5": {
       "main": [
         [
           {
-            "node": "Junta todos em um só",
+            "node": "Merge - Notícias",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Limite - The Next Web - 5": {
+      "main": [
+        [
+          {
+            "node": "Merge - Notícias",
             "type": "main",
             "index": 3
           }
         ]
       ]
     },
-    "Seleciona apenas 3": {
+    "Limite - Hugging Face - 10": {
       "main": [
         [
           {
-            "node": "Junta todos em um só",
+            "node": "Merge - Projetos",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Seleciona apenas 10": {
+    "Limite - OpenAI  - 10": {
       "main": [
         [
           {
-            "node": "Junta todos em um só2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Seleciona apenas 11": {
-      "main": [
-        [
-          {
-            "node": "Junta todos em um só2",
+            "node": "Merge - Projetos",
             "type": "main",
             "index": 1
           }
         ]
       ]
     },
-    "Seleciona apenas 12": {
+    "Limite - DeepMind - 10": {
       "main": [
         [
           {
-            "node": "Junta todos em um só2",
+            "node": "Merge - Projetos",
             "type": "main",
             "index": 2
           }
         ]
       ]
     },
-    "Preparar análise da semana": {
+    "Merge - Notícias": {
       "main": [
         [
           {
-            "node": "📊 Análise da semana",
+            "node": "Limite final - Notícias - 15",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "filtra para 10 projetos": {
+    "Merge - Projetos": {
       "main": [
         [
           {
-            "node": "mescla todas as informações",
+            "node": "Limite final - Projetos - 15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge - Notícias + Projetos": {
+      "main": [
+        [
+          {
+            "node": "Limite geral antes da IA - 15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limite final - Notícias - 15": {
+      "main": [
+        [
+          {
+            "node": "Merge - Notícias + Projetos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limite final - Projetos - 15": {
+      "main": [
+        [
+          {
+            "node": "Merge - Notícias + Projetos",
             "type": "main",
             "index": 1
           }
         ]
       ]
     },
-    "📊 Análise da semana": {
+    "Limite geral antes da IA - 15": {
       "main": [
         [
           {
-            "node": "Send a text message1",
+            "node": "Agente IA - Curadoria e Relevância",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente IA - Curadoria e Relevância": {
+      "main": [
+        [
+          {
+            "node": "Code - Normalizar resposta da IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Normalizar resposta da IA": {
+      "main": [
+        [
+          {
+            "node": "IF - Relevância >= 8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Relevância >= 8": {
+      "main": [
+        [
+          {
+            "node": "Limite - Top 3 Notícias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limite - Top 3 Notícias": {
+      "main": [
+        [
+          {
+            "node": "Agente IA - Resumo para Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente IA - Resumo para Telegram": {
+      "main": [
+        [
+          {
+            "node": "Code - Limpar resumo e identificar fonte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Limpar resumo e identificar fonte": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Enviar notícias",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code - Preparar contexto da análise semanal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram - Enviar notícias": {
+      "main": [
+        []
+      ]
+    },
+    "Code - Preparar contexto da análise semanal": {
+      "main": [
+        [
+          {
+            "node": "Agente IA - Tendências da Semana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente IA - Tendências da Semana": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Enviar análise semanal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS - AI News": {
+      "main": [
+        [
+          {
+            "node": "Limite - AI News - 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limite - AI News - 5": {
+      "main": [
+        [
+          {
+            "node": "Merge - Notícias",
             "type": "main",
             "index": 0
           }
@@ -892,7 +937,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "5d475eee-2c84-4adf-b5d1-808f06374ce3",
+  "versionId": "8dccb3f1-5a4c-4eb1-a13e-88f9da3d6186",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "5afbcb84ddab30c934af0d5bad0f5b1b88b775313f168e39992188d6fd020c56"
